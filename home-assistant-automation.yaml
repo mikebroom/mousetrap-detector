@@ -1,0 +1,44 @@
+# Home Assistant automation. Create a new automation, choose "Edit in YAML" and paste.
+# Change the binary_sensor.* entities to match yours (names can differ by setup),
+# and notify.your_phone to your own notify entity.
+alias: Mouse trap alerts
+description: Notify when a trap fires, nag if it's left, and warn if the sensor goes offline
+triggers:
+  - trigger: state
+    id: fired
+    entity_id:
+      - binary_sensor.mouse_traps_trap_1
+      - binary_sensor.mouse_traps_trap_2
+      - binary_sensor.mouse_traps_trap_3
+    from: "off"
+    to: "on"
+  - trigger: state
+    id: reminder
+    entity_id:
+      - binary_sensor.mouse_traps_trap_1
+      - binary_sensor.mouse_traps_trap_2
+      - binary_sensor.mouse_traps_trap_3
+    to: "on"
+    for:
+      hours: 12
+  - trigger: state
+    id: offline
+    entity_id: binary_sensor.mouse_traps_status
+    to: "off"
+    for:
+      minutes: 30
+actions:
+  - action: notify.send_message
+    target:
+      entity_id: notify.your_phone
+    data:
+      title: Mouse traps
+      message: |-
+        {% if trigger.id == 'fired' %}
+          {{ trigger.to_state.name }} has gone off 🐭
+        {% elif trigger.id == 'reminder' %}
+          {{ trigger.to_state.name }} has been sprung for 12 hours, time to check it
+        {% else %}
+          The trap sensor has been offline for 30 minutes
+        {% endif %}
+mode: queued
