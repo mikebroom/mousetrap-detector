@@ -57,11 +57,9 @@ Each switch has two wires, and it doesn't matter which is which. No resistors ar
 
 **Ground wires:** run a single wire from the ESP32's GND to the Wago connector, then join the other wire from every switch there. Use one port per wire: three traps need four ports, so a five-port connector leaves one spare. This is more secure than wedging several wires into one tiny screw terminal.
 
-```
-ESP32 D25 ---- switch 1 ----+
-ESP32 D26 ---- switch 2 ----+---- Wago ---- ESP32 GND
-ESP32 D27 ---- switch 3 ----+
-```
+![Wiring diagram: D25, D26 and D27 each go to one reed switch. The other wire from each switch and one wire from the ESP32's GND go to separate ports of a five-port Wago connector.](images/wiring-diagram.png)
+
+To adapt the diagram, edit the [SVG version](images/wiring-diagram.svg).
 
 ![Ground wires going into a lever connector](images/ground-connector.jpg)
 
