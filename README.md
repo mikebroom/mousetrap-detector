@@ -17,7 +17,7 @@ Each trap has a magnet on its lever and a reed switch on its base. When the trap
 
 - An ESP32 development board (the config uses `esp32dev`) and a USB power supply
 - A screw-terminal breakout board to fit your ESP32, so you don't have to solder
-- A Wago-style lever connector with at least four ports, to join the ground wires (a five-port one is fine)
+- A five-port Wago lever connector, such as the [Wago 221-415](https://wago.com/au/installation-terminal-blocks-and-connectors/compact-splicing-connectors/p/221-415), to join the ground wires
 - Up to three plastic snap traps with a lever you press down to set
 - One wired reed switch and matching magnet per trap, the kind sold as door or window contacts
 - Two-core wire to reach from each trap to the ESP32
@@ -55,7 +55,7 @@ Each switch has two wires, and it doesn't matter which is which. No resistors ar
 | 2 | GPIO26 | D26 |
 | 3 | GPIO27 | D27 |
 
-**Ground wires:** run a single wire from the ESP32's GND to the Wago connector, then join the other wire from every switch there. Use one port per wire, so three traps need four ports. This is more secure than wedging several wires into one tiny screw terminal.
+**Ground wires:** run a single wire from the ESP32's GND to the Wago connector, then join the other wire from every switch there. Use one port per wire: three traps need four ports, so a five-port connector leaves one spare. This is more secure than wedging several wires into one tiny screw terminal.
 
 ```
 ESP32 D25 ---- switch 1 ----+
@@ -65,7 +65,7 @@ ESP32 D27 ---- switch 3 ----+
 
 ![Ground wires going into a lever connector](images/ground-connector.jpg)
 
-The connector in this photo has two levers. Choose a bigger one, so that each wire gets its own port.
+The connector in this photo only has two levers. Use the larger five-port one instead, so that each wire gets its own port.
 
 ![An ESP32 on a screw-terminal breakout board, with signal wires in D25, D26 and D27 and one wire in GND](images/esp32-wiring.jpg)
 
@@ -113,3 +113,7 @@ Move each magnet away from its switch by hand, or set off an empty trap with a p
 | `mousetraps.yaml` | ESPHome config for the ESP32 |
 | `home-assistant-automation.yaml` | The alerts |
 | `secrets.yaml.example` | Template for your Wi-Fi details, key and passwords |
+
+## Licence
+
+[MIT](LICENSE). You can use, change and share this, as long as you keep the copyright notice.
